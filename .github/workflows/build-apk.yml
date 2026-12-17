@@ -13,18 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extrair projeto e corrigir caminho Flutter
+      - name: Extrair projeto
         run: |
           mkdir -p app_src
           unzip -o project.zip -d app_src
-          python3 - <<'PYTHON'
-          from pathlib import Path
-          p = Path('app_src/android/settings.gradle.kts')
-          s = p.read_text()
-          broken = chr(36) + "{'$'}flutterSdkPath"
-          s = s.replace(broken, chr(36) + 'flutterSdkPath')
-          p.write_text(s)
-          PYTHON
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
