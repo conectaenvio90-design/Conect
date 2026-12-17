@@ -6,16 +6,25 @@ on:
     paths:
       - 'project.zip'
       - '.github/workflows/build-apk.yml'
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Deszipar e corrigir configuracao
+      - name: Extrair projeto e corrigir caminho Flutter
         run: |
           mkdir -p app_src
           unzip -o project.zip -d app_src
-          python3 -c 'from pathlib import Path; p=Path("app_src/android/settings.gradle.kts"); s=p.read_text(); old=chr(36)+"{"+chr(39)+chr(36)+chr(39)+"}flutterSdkPath"; assert old in s; p.write_text(s.replace(old, chr(36)+"flutterSdkPath"))'
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          p = Path('app_src/android/settings.gradle.kts')
+          s = p.read_text()
+          broken = chr(36) + "{'$'}flutterSdkPath"
+          s = s.replace(broken, chr(36) + 'flutterSdkPath')
+          p.write_text(s)
+          PYTHON
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,13 +34,20 @@ jobs:
           flutter-version: '3.24.5'
           channel: stable
           cache: true
-      - name: Build debug
+      - name: Resolver dependências
+        working-directory: app_src
+        run: flutter pub get
+      - name: Build APK debug de demonstração (universal)
+        working-directory: app_src
+        run: flutter build apk --debug
+      - name: Registrar metadados do APK
         working-directory: app_src
         run: |
-          flutter pub get
-          flutter build apk --debug
+          ls -lh build/app/outputs/flutter-apk/app-debug.apk
+          sha256sum build/app/outputs/flutter-apk/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-debug
           path: app_src/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
+          retention-days: 30
