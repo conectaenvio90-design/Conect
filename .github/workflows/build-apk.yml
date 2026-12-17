@@ -29,17 +29,17 @@ jobs:
       - name: Resolver dependências
         working-directory: app_src
         run: flutter pub get
-      - name: Build APK debug de demonstração (universal)
+      - name: Build APK release assinado
         working-directory: app_src
-        run: flutter build apk --debug
+        run: flutter build apk --release
       - name: Registrar metadados do APK
         working-directory: app_src
         run: |
-          ls -lh build/app/outputs/flutter-apk/app-debug.apk
-          sha256sum build/app/outputs/flutter-apk/app-debug.apk
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Conect-APK-debug
-          path: app_src/build/app/outputs/flutter-apk/app-debug.apk
+          name: Conect-APK-release
+          path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
