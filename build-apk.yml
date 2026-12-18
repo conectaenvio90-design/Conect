@@ -1,0 +1,55 @@
+name: Build APK Conect
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'project.zip'
+      - '.github/workflows/build-apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair projeto
+        run: |
+          mkdir -p app_src
+          unzip -o project.zip -d app_src
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+          cache: true
+      - name: Resolver dependências
+        working-directory: app_src
+        run: flutter pub get
+      - name: Build APK release assinado
+        working-directory: app_src
+        run: flutter build apk --release
+      - name: Registrar metadados do APK
+        working-directory: app_src
+        run: |
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v23.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Conect-APK-release
+          path: app_src/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publicar download direto v23
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-23
+          name: Conect v23
+          body: Conect v23 com Momentos de grupo Família: lista de postagens de todos, visualização em sequência, controles de público por postagem e expiração em 24 horas, preservando os recursos Aura e de momentos anteriores.
+          files: app_src/Conect-v23.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
