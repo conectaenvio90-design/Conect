@@ -37,19 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v21.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v22.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v21
+      - name: Publicar download direto v22
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-21
-          name: Conect v21
-          body: "Conect v21 inclui expiração automática em 24 horas dos momentos publicados pelo usuário, além das melhorias e recursos da v20. A aura dos círculos de Momentos foi ajustada para permanecer redonda sobre o papel de parede."
-          files: app_src/Conect-v21.apk
+          tag_name: v1.0.0-22
+          name: Conect v22
+          body: Conect v22 Aura com contornos luminosos por conversa, bolhas e avatares coloridos por contato; figurinhas continuam sem moldura.
+          files: app_src/Conect-v22.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
