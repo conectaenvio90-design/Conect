@@ -37,19 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v23.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v24.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v23
+      - name: Publicar download direto v24
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-23
-          name: Conect v23
-          body: 'Conect v23: Momentos de grupo, escolhas de quem vê e expiração em 24 horas; Opções com cores das bordas e efeitos ao enviar; lista de quem viu. Preserva Aura, figurinhas, chamadas e papéis de parede.'
-          files: app_src/Conect-v23.apk
+          tag_name: v1.0.0-24
+          name: Conect v24
+          body: Conect v24 com fixar Momentos por toque longo, menu para ver/silenciar, indicadores e ordem persistente; inclui Momentos de grupo Família e recursos preservados das versões anteriores.
+          files: app_src/Conect-v24.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
