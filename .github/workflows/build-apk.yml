@@ -37,20 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v29.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v30.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v29
+      - name: Publicar download direto v30
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-29
-          name: Conect v29
-          body: 'Conect v29: Group Panel with local member list, moments, group call demo, local message search, media and demo documents. Preserves v28 privacy controls.'
-          files: app_src/Conect-v29.apk
+          tag_name: v1.0.0-30
+          name: Conect v30
+          body: 'Conect v30: Fade/Float/Nenhum scroll effects, persisted round/squircle photo shape choice, Moments pill header and shaped call/photo actions. Local-only demo features preserved.'
+          files: app_src/Conect-v30.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-# Trigger rebuild after canceled run.
