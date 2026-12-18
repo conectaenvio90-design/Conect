@@ -37,19 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v27.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v28.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v27
+      - name: Publicar download direto v28
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-27
-          name: Conect v27
-          body: 'Conect v27: corrected compile syntax, includes v27 chat, Aura/profile/search, and Momentos features.'
-          files: app_src/Conect-v27.apk
+          tag_name: v1.0.0-28
+          name: Conect v28
+          body: 'Privacy settings local-only: visibility, online and last-seen, read receipts, blocked conversations, and 24-hour moments. Based on the verified v27 release.'
+          files: app_src/Conect-v28.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
