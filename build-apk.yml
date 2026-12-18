@@ -36,19 +36,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v35.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v37.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Conect-APK-v35
-          path: app_src/Conect-v35.apk
+          name: Conect-APK-v37
+          path: app_src/Conect-v37.apk
           if-no-files-found: error
           retention-days: 30
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-35
-          name: Conect v35
-          body: 'Conect v35: Fix sticker storage syntax.'
+          tag_name: v1.0.0-37
+          name: Conect v37
+          body: 'Conect v37: foto shape squircle radius refinado.'
           overwrite_files: false
-          files: app_src/Conect-v35.apk
+          files: app_src/Conect-v37.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
