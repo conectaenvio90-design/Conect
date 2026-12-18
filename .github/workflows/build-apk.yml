@@ -37,19 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v23.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v26.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v23
+      - name: Publicar download direto v26
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-23
-          name: Conect v23
-          body: Conect v23 com Momentos de grupo Família: lista de postagens de todos, visualização em sequência, controles de público por postagem e expiração em 24 horas, preservando os recursos Aura e de momentos anteriores.
-          files: app_src/Conect-v23.apk
+          tag_name: v1.0.0-26
+          name: Conect v26
+          body: Conect v26: barra dourada visível na lista Grupo Família, fixação e silenciamento de Momentos por pressão longa com preferências persistentes, e exclusão de Momentos próprios na lista do grupo. Mantém controles de público, Quem viu, Aura e recursos anteriores.
+          files: app_src/Conect-v26.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
