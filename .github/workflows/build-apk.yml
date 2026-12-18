@@ -37,19 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v19.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v20.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v19
+      - name: Publicar download direto v20
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-19
-          name: Conect v19
-          body: Conect v19 com papel de parede nas duas telas, foto sem faixa escura na conversa, enquadramento de figurinha de foto e figurinha de áudio sem o texto Áudio do vídeo.
-          files: app_src/Conect-v19.apk
+          tag_name: v1.0.0-20
+          name: Conect v20
+          body: Conect v20 com papel de parede nas duas telas, foto sem faixa escura na conversa, enquadramento de figurinha de foto e figurinha de áudio sem o texto Áudio do vídeo.
+          files: app_src/Conect-v20.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
