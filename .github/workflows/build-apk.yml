@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'project.zip'
+      - 'project-v24.zip'
       - '.github/workflows/build-apk.yml'
 permissions:
   contents: write
@@ -16,7 +16,7 @@ jobs:
       - name: Extrair projeto
         run: |
           mkdir -p app_src
-          unzip -o project.zip -d app_src
+          unzip -o project-v24.zip -d app_src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
