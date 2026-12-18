@@ -36,18 +36,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v32.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v33.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Conect-APK-release
-          path: app_src/build/app/outputs/flutter-apk/app-release.apk
+          name: Conect-APK-v33
+          path: app_src/Conect-v33.apk
           if-no-files-found: error
           retention-days: 30
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-32
-          name: Conect v32
-          body: 'Conect v32: fix da linha na rolagem da lista Home.'
-          files: app_src/Conect-v32.apk
+          tag_name: v1.0.0-33
+          name: Conect v33
+          body: 'Conect v33: Grupo Família restrito à aba Grupos.'
+          overwrite_files: false
+          files: app_src/Conect-v33.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
