@@ -3,8 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'project.zip'
+    paths: ['project.zip']
 permissions:
   contents: write
 jobs:
@@ -17,14 +16,9 @@ jobs:
           mkdir -p app_src
           unzip -o project.zip -d app_src
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+        with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.24.5'
-          channel: stable
-          cache: true
+        with: {flutter-version: '3.24.5', channel: stable, cache: true}
       - name: Resolver dependências
         working-directory: app_src
         run: flutter pub get
@@ -36,19 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v35.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v36.apk
       - uses: actions/upload-artifact@v4
-        with:
-          name: Conect-APK-v35
-          path: app_src/Conect-v35.apk
-          if-no-files-found: error
-          retention-days: 30
+        with: {name: Conect-APK-v36, path: app_src/Conect-v36.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-35
-          name: Conect v35
-          body: 'Conect v35: Figurinhas via compositor e armazenamento enxuto.'
+          tag_name: v1.0.0-36
+          name: Conect v36
+          body: 'Conect v36: Meus Momentos grid e viewer revisado.'
           overwrite_files: false
-          files: app_src/Conect-v35.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          files: app_src/Conect-v36.apk
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
