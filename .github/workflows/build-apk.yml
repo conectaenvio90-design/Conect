@@ -37,19 +37,19 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v31.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v32.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Conect-APK-release
           path: app_src/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publicar download direto v31
+      - name: Publicar download direto v32
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-31
-          name: Conect v31
-          body: 'Conect v31: armazenamento local calculado para mídias e preferências, novas categorias de fotos, figurinhas, Momentos e temporários, com ação de recomeçar a demonstração.'
-          files: app_src/Conect-v31.apk
+          tag_name: v1.0.0-32
+          name: Conect v32
+          body: 'Conect v32: fix de linha na rolagem das listas Conversas, Grupos e Chamadas; armazenamento local e demais telas preservados.'
+          files: app_src/Conect-v32.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
