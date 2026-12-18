@@ -47,7 +47,7 @@ jobs:
         with:
           tag_name: v1.0.0-35
           name: Conect v35
-          body: 'Conect v35: Fix sticker storage syntax.'
+          body: 'Conect v35: Figurinhas via compositor e armazenamento enxuto.'
           overwrite_files: false
           files: app_src/Conect-v35.apk
         env:
