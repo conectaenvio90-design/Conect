@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v37.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v38.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v37, path: app_src/Conect-v37.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v38, path: app_src/Conect-v38.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-37
-          name: Conect v37
-          body: 'Conect v37: Momentos viewer callback fix.'
+          tag_name: v1.0.0-38
+          name: Conect v38
+          body: 'Conect v38: Privacidade local expanded.'
           overwrite_files: false
-          files: app_src/Conect-v37.apk
+          files: app_src/Conect-v38.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
