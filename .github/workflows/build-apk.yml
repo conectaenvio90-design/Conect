@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v73.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v75.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v73, path: app_src/Conect-v73.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v75, path: app_src/Conect-v75.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-73
-          name: Conect v73
-          body: 'Conect v73: corrected media upload, captions and story ring/header behavior.'
+          tag_name: v1.0.0-75
+          name: Conect v75
+          body: 'Conect v75: opaque comments surface, conditional sharing and deduplicated Moment controls.'
           overwrite_files: false
-          files: app_src/Conect-v73.apk
+          files: app_src/Conect-v75.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
