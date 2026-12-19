@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v42.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v43.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v42, path: app_src/Conect-v42.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v43, path: app_src/Conect-v43.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-42
-          name: Conect v42
-          body: 'Conect v42: nome e foto de quem manda no Grupo.'
+          tag_name: v1.0.0-43
+          name: Conect v43
+          body: 'Conect v43: corrige retorno do Perfil para Conversas.'
           overwrite_files: false
-          files: app_src/Conect-v42.apk
+          files: app_src/Conect-v43.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
