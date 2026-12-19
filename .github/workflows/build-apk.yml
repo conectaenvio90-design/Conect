@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v43.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v44.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v43, path: app_src/Conect-v43.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v44, path: app_src/Conect-v44.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-43
-          name: Conect v43
-          body: 'Conect v43: corrige retorno do Perfil para Conversas.'
+          tag_name: v1.0.0-44
+          name: Conect v44
+          body: 'Conect v44: suaviza bordas da rolagem sem afetar os cartões.'
           overwrite_files: false
-          files: app_src/Conect-v43.apk
+          files: app_src/Conect-v44.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
