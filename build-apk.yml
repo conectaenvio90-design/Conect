@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v63.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v64.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v63, path: app_src/Conect-v63.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v64, path: app_src/Conect-v64.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-63
-          name: Conect v63
-          body: 'Conect v63: corrected conversation-list risquinho seam.'
+          tag_name: v1.0.0-64
+          name: Conect v64
+          body: 'Conect v64: photo editor save timeout and quality caps.'
           overwrite_files: false
-          files: app_src/Conect-v63.apk
+          files: app_src/Conect-v64.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
