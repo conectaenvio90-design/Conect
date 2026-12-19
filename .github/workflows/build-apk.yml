@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v39.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v40.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v39, path: app_src/Conect-v39.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v40, path: app_src/Conect-v40.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-39
-          name: Conect v39
-          body: 'Conect v39: Momento personalizado do grupo e amigos.'
+          tag_name: v1.0.0-40
+          name: Conect v40
+          body: 'Conect v40: confirmed local conversation deletion.'
           overwrite_files: false
-          files: app_src/Conect-v39.apk
+          files: app_src/Conect-v40.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
