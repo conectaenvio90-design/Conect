@@ -37,7 +37,7 @@ jobs:
         with:
           tag_name: v1.0.0-76
           name: Conect v76
-          body: 'Conect v76: first-open defaults restore original circles and purple aura while preserving saved preferences.'
+          body: 'Conect v76: first-open defaults and Aura-colored swipe-to-delete backgrounds.'
           overwrite_files: false
           files: app_src/Conect-v76.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
