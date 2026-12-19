@@ -1,4 +1,4 @@
-name: Build APK Konekt
+name: Build APK Conect
 on:
   workflow_dispatch:
   push:
@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v67.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v68.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v67, path: app_src/Conect-v67.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v68, path: app_src/Conect-v68.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-67
-          name: Konekt v67
-          body: 'Konekt v67: final single-install build.'
+          tag_name: v1.0.0-68
+          name: Konekt v68
+          body: 'Konekt v68: remove chat-top fade that sliced the first visible message.'
           overwrite_files: false
-          files: app_src/Conect-v67.apk
+          files: app_src/Conect-v68.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
