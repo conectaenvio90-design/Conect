@@ -37,7 +37,7 @@ jobs:
         with:
           tag_name: v1.0.0-52
           name: Conect v52
-          body: 'Conect v52: Perfil: novo visual e troca de foto.'
+          body: 'Conect v52: Perfil novo, visual e troca de foto.'
           overwrite_files: false
           files: app_src/Conect-v52.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
