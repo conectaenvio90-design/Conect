@@ -3,8 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'project.zip'
+    paths: ['project.zip']
 permissions:
   contents: write
 jobs:
@@ -45,9 +44,9 @@ jobs:
           retention-days: 30
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-38
+          tag_name: v1.0.0-39
           name: Conect v39
-          body: 'Conect v39: Privacidade local expanded.'
+          body: 'Conect v39: Momento personalizado do grupo e amigos.'
           overwrite_files: false
           files: app_src/Conect-v39.apk
         env:
