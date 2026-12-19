@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v61.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v62.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v61, path: app_src/Conect-v61.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v62, path: app_src/Conect-v62.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-61
-          name: Conect v61
-          body: 'Conect v61: risquinho inicio conversas.'
+          tag_name: v1.0.0-62
+          name: Conect v62
+          body: 'Conect v62: corrected conversation-list risquinho seam.'
           overwrite_files: false
-          files: app_src/Conect-v61.apk
+          files: app_src/Conect-v62.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
