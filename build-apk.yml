@@ -16,14 +16,9 @@ jobs:
           mkdir -p app_src
           unzip -o project.zip -d app_src
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+        with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.24.5'
-          channel: stable
-          cache: true
+        with: {flutter-version: '3.24.5', channel: stable, cache: true}
       - name: Resolver dependências
         working-directory: app_src
         run: flutter pub get
@@ -37,11 +32,7 @@ jobs:
           sha256sum build/app/outputs/flutter-apk/app-release.apk
           cp build/app/outputs/flutter-apk/app-release.apk Conect-v39.apk
       - uses: actions/upload-artifact@v4
-        with:
-          name: Conect-APK-v39
-          path: app_src/Conect-v39.apk
-          if-no-files-found: error
-          retention-days: 30
+        with: {name: Conect-APK-v39, path: app_src/Conect-v39.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0-39
@@ -49,5 +40,4 @@ jobs:
           body: 'Conect v39: Momento personalizado do grupo e amigos.'
           overwrite_files: false
           files: app_src/Conect-v39.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
