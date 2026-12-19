@@ -1,0 +1,43 @@
+name: Build APK Conect
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['project.zip']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair projeto
+        run: |
+          mkdir -p app_src
+          unzip -o project.zip -d app_src
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: '3.24.5', channel: stable, cache: true}
+      - name: Resolver dependências
+        working-directory: app_src
+        run: flutter pub get
+      - name: Build APK release assinado
+        working-directory: app_src
+        run: flutter build apk --release
+      - name: Registrar metadados do APK
+        working-directory: app_src
+        run: |
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v40.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: Conect-APK-v40, path: app_src/Conect-v40.apk, if-no-files-found: error, retention-days: 30}
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-40
+          name: Conect v40
+          body: 'Conect v40: confirmed local conversation deletion.'
+          overwrite_files: false
+          files: app_src/Conect-v40.apk
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
