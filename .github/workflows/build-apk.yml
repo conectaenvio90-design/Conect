@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v41.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v42.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v41, path: app_src/Conect-v41.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v42, path: app_src/Conect-v42.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-41
-          name: Conect v41
-          body: 'Conect v41: arrastar para apagar conversa.'
+          tag_name: v1.0.0-42
+          name: Conect v42
+          body: 'Conect v42: nome e foto de quem manda no Grupo.'
           overwrite_files: false
-          files: app_src/Conect-v41.apk
+          files: app_src/Conect-v42.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
