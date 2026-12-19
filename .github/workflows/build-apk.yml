@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v47.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v48.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v47, path: app_src/Conect-v47.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v48, path: app_src/Conect-v48.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-47
-          name: Conect v47
-          body: 'Conect v47: Modo fantasma local.'
+          tag_name: v1.0.0-48
+          name: Conect v48
+          body: 'Conect v48: modo fantasma independente por pessoa.'
           overwrite_files: false
-          files: app_src/Conect-v47.apk
+          files: app_src/Conect-v48.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
