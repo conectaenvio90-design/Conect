@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v55.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v56.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v55, path: app_src/Conect-v55.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v56, path: app_src/Conect-v56.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-55
-          name: Conect v55
-          body: 'Conect v55: whole portrait wallpaper thumbnails, face-safe.'
+          tag_name: v1.0.0-56
+          name: Conect v56
+          body: 'Conect v56: corrected wallpaper card syntax; portrait photo composition remains whole and top-aligned.'
           overwrite_files: false
-          files: app_src/Conect-v55.apk
+          files: app_src/Conect-v56.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
