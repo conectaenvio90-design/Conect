@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v59.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v60.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v59, path: app_src/Conect-v59.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v60, path: app_src/Conect-v60.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-59
-          name: Conect v59
-          body: 'Conect v59: recompute wallpaper-derived palette when a photo changes.'
+          tag_name: v1.0.0-60
+          name: Conect v60
+          body: 'Conect v60: recompute wallpaper-derived palette when a photo changes.'
           overwrite_files: false
-          files: app_src/Conect-v59.apk
+          files: app_src/Conect-v60.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
