@@ -37,7 +37,7 @@ jobs:
         with:
           tag_name: v1.0.0-56
           name: Conect v56
-          body: 'Conect v56: reconcile release with corrected whole-portrait wallpaper layout.'
+          body: 'Conect v56: corrected wallpaper card syntax; portrait photo composition remains whole and top-aligned.'
           overwrite_files: false
           files: app_src/Conect-v56.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
