@@ -19,7 +19,7 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: subosito/flutter-action@v2
         with: {flutter-version: '3.24.5', channel: stable, cache: true}
-      - name: Resolver dependências
+      - name: Resolver dependencias
         working-directory: app_src
         run: flutter pub get
       - name: Build APK release assinado
@@ -37,7 +37,7 @@ jobs:
         with:
           tag_name: v1.0.0-41
           name: Conect v41
-          body: 'Conect v41: confirmed local conversation deletion.'
+          body: 'Conect v41: arrastar para apagar conversa.'
           overwrite_files: false
           files: app_src/Conect-v41.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
