@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v71.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v72.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v71, path: app_src/Conect-v71.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v72, path: app_src/Conect-v72.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-71
-          name: Konekt v71
-          body: 'Konekt v71: visualizador de Momentos, menu bonito, ações locais honestas e cor das bordas ligada ao papel de parede ativo.'
+          tag_name: v1.0.0-72
+          name: Konekt v72
+          body: 'Konekt v72: visualizador de Momentos, menu bonito, ações locais honestas e cor das bordas ligada ao papel de parede ativo.'
           overwrite_files: false
-          files: app_src/Conect-v71.apk
+          files: app_src/Conect-v72.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
