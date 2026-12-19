@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v40.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v41.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v40, path: app_src/Conect-v40.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v41, path: app_src/Conect-v41.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-40
-          name: Conect v40
-          body: 'Conect v40: confirmed local conversation deletion.'
+          tag_name: v1.0.0-41
+          name: Conect v41
+          body: 'Conect v41: confirmed local conversation deletion.'
           overwrite_files: false
-          files: app_src/Conect-v40.apk
+          files: app_src/Conect-v41.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
