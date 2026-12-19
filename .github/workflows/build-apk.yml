@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v76.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v77.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v76, path: app_src/Conect-v76.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v77, path: app_src/Conect-v77.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-76
-          name: Conect v76
-          body: 'Conect v76: first-open defaults and Aura-colored swipe-to-delete backgrounds.'
+          tag_name: v1.0.0-77
+          name: Conect v77
+          body: 'Conect v77: correção de paleta de bordas por papel de parede.'
           overwrite_files: false
-          files: app_src/Conect-v76.apk
+          files: app_src/Conect-v77.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
