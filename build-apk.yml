@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v57.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v58.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v57, path: app_src/Conect-v57.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v58, path: app_src/Conect-v58.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-57
-          name: Conect v57
-          body: 'Conect v57: uniform sticker previews and direct send-to-chat flow.'
+          tag_name: v1.0.0-58
+          name: Conect v58
+          body: 'Conect v58: honest audio sticker sizing and duration reporting without fake trimming.'
           overwrite_files: false
-          files: app_src/Conect-v57.apk
+          files: app_src/Conect-v58.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
