@@ -30,14 +30,14 @@ jobs:
         run: |
           ls -lh build/app/outputs/flutter-apk/app-release.apk
           sha256sum build/app/outputs/flutter-apk/app-release.apk
-          cp build/app/outputs/flutter-apk/app-release.apk Conect-v50.apk
+          cp build/app/outputs/flutter-apk/app-release.apk Conect-v51.apk
       - uses: actions/upload-artifact@v4
-        with: {name: Conect-APK-v50, path: app_src/Conect-v50.apk, if-no-files-found: error, retention-days: 30}
+        with: {name: Conect-APK-v51, path: app_src/Conect-v51.apk, if-no-files-found: error, retention-days: 30}
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0-50
-          name: Conect v50
-          body: 'Conect v50: apagar conversa com brilho.'
+          tag_name: v1.0.0-51
+          name: Conect v51
+          body: 'Conect v51: Momento fixado sobe para o topo no Grupo.'
           overwrite_files: false
-          files: app_src/Conect-v50.apk
+          files: app_src/Conect-v51.apk
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
